@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Lockd",
+  "description": "AI-powered focus tracker — classifies your browsing in real time so you know where attention actually goes.",
+  "version": "0.1.0",
+  "permissions": ["tabs", "storage", "idle", "scripting"],
+  "host_permissions": ["https://*/*", "http://*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Presence Copilot"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*/*", "http://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {}
+}

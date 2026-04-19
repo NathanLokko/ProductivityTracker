@@ -1,0 +1,14 @@
+{
+  "name": "presence-extension",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc && node build.mjs",
+    "watch": "tsc --watch"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.268",
+    "typescript": "^5.4.0",
+    "esbuild": "^0.20.0"
+  }
+}

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lockd — Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dashboard-body">
+  <div class="bg-orb bg-orb-one"></div>
+  <div class="bg-orb bg-orb-two"></div>
+  <button id="help-toggle" class="help-fab" type="button" aria-label="Open help" aria-controls="help-content" aria-expanded="false">?</button>
+  <div id="help-backdrop" class="help-backdrop"></div>
+  <aside id="help-content" class="help-panel" aria-hidden="true">
+    <div class="help-panel-header">
+      <p class="help-kicker">Quick Guide</p>
+      <h2>How Presence reads your day</h2>
+    </div>
+    <div class="help-block">
+      <p><strong>Score model:</strong> Your score starts at 55 and moves based on what you browse. Productive sites push it up, distractions pull it down, and tab-switching has a small capped penalty.</p>
+      <p><strong>Tiers:</strong> 90+ Founder Mode, 75-89 Deep Work, 60-74 Cruising, 40-59 Drifting, &lt;40 Distracted.</p>
+      <p><strong>Categories:</strong> Productive = work, docs, coding, learning. Distraction = social media, streaming, gaming. Unclear = GPT needs more context to decide.</p>
+      <p><strong>AI:</strong> After ~5 seconds on a page the extension sends context to the local backend for GPT classification.</p>
+      <p><strong>Warnings:</strong> Distraction pages trigger an overlay so you can close the tab or keep browsing.</p>
+      <p><strong>Backend:</strong> Keep the server running in the server/ folder for AI classification. Without it only built-in domain rules apply.</p>
+    </div>
+  </aside>
+
+  <div class="container">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="topbar-brand">Lockd</span>
+        <span class="topbar-sep">|</span>
+        <span class="topbar-sub">Focus Dashboard</span>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-live">Live</span>
+      </div>
+    </header>
+
+    <section class="cards">
+      <div class="card accent-card">
+        <div class="card-label">Current State</div>
+        <div id="dash-state" class="card-value">—</div>
+      </div>
+      <div class="card warm-card">
+        <div class="card-label">Score</div>
+        <div id="dash-score" class="card-value">—</div>
+        <div id="dash-score-tier" class="card-tier">—</div>
+      </div>
+      <div class="card calm-card">
+        <div class="card-label">Tab Switches</div>
+        <div id="dash-switches" class="card-value">—</div>
+      </div>
+      <div class="card neutral-card">
+        <div class="card-label">AI Decisions</div>
+        <div id="dash-classifications" class="card-value">—</div>
+      </div>
+    </section>
+
+    <section class="section-panel insight-panel">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Overview</p>
+          <h2>Time split</h2>
+        </div>
+      </div>
+
+      <div class="insights-grid">
+        <div class="insight-card benefit">
+          <div class="insight-label">Productive Time</div>
+          <div id="insight-beneficial" class="insight-value">—</div>
+          <div id="insight-beneficial-note" class="insight-note">How much of the session stayed useful</div>
+        </div>
+        <div class="insight-card distraction">
+          <div class="insight-label">Distraction Time</div>
+          <div id="insight-distracting" class="insight-value">—</div>
+          <div id="insight-distracting-note" class="insight-note">Where browsing started leaking attention</div>
+        </div>
+      </div>
+
+      <div class="distribution-shell">
+        <div class="stacked-bar" aria-label="Time distribution overview">
+          <div id="bar-beneficial" class="bar-segment beneficial"></div>
+          <div id="bar-distraction" class="bar-segment distraction"></div>
+          <div id="bar-unclear" class="bar-segment unclear"></div>
+        </div>
+
+        <div class="legend-row">
+          <span>Productive <strong id="legend-beneficial">—</strong></span>
+          <span>Distraction <strong id="legend-distraction">—</strong></span>
+          <span>Unclear <strong id="legend-unclear">—</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-panel">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Traffic</p>
+          <h2>Top domains</h2>
+        </div>
+      </div>
+      <div class="table-shell">
+        <table id="domain-table">
+          <thead><tr><th>Domain</th><th>Visits</th><th>Time</th><th>Category</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="split-layout">
+      <section class="section-panel compact-panel">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Flow</p>
+            <h2>Recent timeline</h2>
+          </div>
+        </div>
+        <div id="timeline" class="timeline"></div>
+      </section>
+
+      <section class="section-panel compact-panel">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">AI</p>
+            <h2>Latest classifications</h2>
+          </div>
+        </div>
+        <div id="classifications-list" class="class-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

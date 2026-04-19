@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=320">
+  <title>Lockd</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="popup-body">
+  <div class="container">
+    <div class="popup-glow popup-glow-one"></div>
+    <div class="popup-glow popup-glow-two"></div>
+
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Lockd</p>
+        <h1>Focus</h1>
+      </div>
+      <a id="open-dashboard" href="dashboard.html" target="_blank" class="hero-link">Dashboard</a>
+    </header>
+
+    <section class="status-panel">
+      <div class="status-copy">
+        <div id="state-badge" class="badge unclear">—</div>
+        <p class="status-caption">Live productivity score based on the page you are on right now.</p>
+      </div>
+
+      <div class="score-ring-wrap">
+        <div class="score-ring">
+          <svg viewBox="0 0 80 80">
+            <circle class="ring-bg" cx="40" cy="40" r="34" />
+            <circle id="ring-fill" class="ring-fill" cx="40" cy="40" r="34" />
+          </svg>
+          <span id="score-value" class="score-value">--</span>
+        </div>
+        <span id="score-tier" class="score-tier">—</span>
+      </div>
+    </section>
+
+    <section class="details">
+      <div class="detail-card detail-card-wide">
+        <span class="label">Site</span>
+        <span id="detail-domain" class="value">—</span>
+      </div>
+      <div class="detail-card detail-card-wide">
+        <span class="label">Page</span>
+        <span id="detail-title" class="value truncate">—</span>
+      </div>
+      <div class="detail-card">
+        <span class="label">Idle</span>
+        <span id="detail-idle" class="value">—</span>
+      </div>
+      <div class="detail-card">
+        <span class="label">AI</span>
+        <span id="detail-ai" class="value">—</span>
+      </div>
+      <div class="detail-card detail-card-note">
+        <span class="label">Reason</span>
+        <span id="detail-reason" class="value">—</span>
+      </div>
+    </section>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
