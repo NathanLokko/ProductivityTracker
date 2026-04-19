@@ -106,7 +106,17 @@ body.dashboard-body {
 .topbar-right {
   display: flex;
   align-items: center;
+  gap: 14px;
 }
+
+.topbar-link {
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.15s;
+}
+.topbar-link:hover { color: var(--teal); }
 
 .topbar-live {
   display: inline-flex;

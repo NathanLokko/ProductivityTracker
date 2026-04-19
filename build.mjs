@@ -10,6 +10,7 @@ const entries = [
   { in: "src/content.ts", out: "content" },
   { in: "src/popup.ts", out: "popup" },
   { in: "src/dashboard.ts", out: "dashboard" },
+  { in: "src/analytics.ts", out: "analytics" },
 ];
 
 await esbuild.build({
@@ -28,6 +29,8 @@ const statics = [
   "src/popup.css",
   "src/dashboard.html",
   "src/dashboard.css",
+  "src/analytics.html",
+  "src/analytics.css",
 ];
 
 if (!existsSync(dist)) mkdirSync(dist);

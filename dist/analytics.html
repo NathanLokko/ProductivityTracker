@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lockd — Analytics</title>
+  <link rel="stylesheet" href="analytics.css">
+</head>
+<body class="analytics-body">
+  <div class="bg-orb bg-orb-one"></div>
+  <div class="bg-orb bg-orb-two"></div>
+
+  <div class="container">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="topbar-brand">Lockd</span>
+        <span class="topbar-sep">|</span>
+        <span class="topbar-sub">Deep Analytics</span>
+      </div>
+      <div class="topbar-right">
+        <a href="dashboard.html" class="topbar-back">&larr; Dashboard</a>
+      </div>
+    </header>
+
+    <!-- Day picker strip -->
+    <nav class="day-strip">
+      <button class="day-arrow" id="day-prev" aria-label="Previous days">&lsaquo;</button>
+      <div class="day-list" id="day-list"></div>
+      <button class="day-arrow" id="day-next" aria-label="Next days">&rsaquo;</button>
+    </nav>
+
+    <!-- Summary cards -->
+    <section class="cards">
+      <div class="card accent-card">
+        <div class="card-label">Avg Score</div>
+        <div id="avg-score" class="card-value">&mdash;</div>
+        <div id="avg-tier" class="card-tier">&mdash;</div>
+      </div>
+      <div class="card warm-card">
+        <div class="card-label">Tracked Time</div>
+        <div id="tracked-time" class="card-value">&mdash;</div>
+      </div>
+      <div class="card calm-card">
+        <div class="card-label">Focus Rate</div>
+        <div id="focus-rate" class="card-value">&mdash;</div>
+        <div class="card-sub">of tracked time</div>
+      </div>
+      <div class="card neutral-card">
+        <div class="card-label">Streak</div>
+        <div id="streak-count" class="card-value">&mdash;</div>
+        <div class="card-sub">days</div>
+      </div>
+    </section>
+
+    <!-- Score Timeline -->
+    <section class="section-panel">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Rhythm</p>
+          <h2>Score Timeline</h2>
+        </div>
+        <div class="head-meta">
+          <span class="meta-peak" id="meta-peak">Peak &mdash;</span>
+          <span class="meta-low" id="meta-low">Low &mdash;</span>
+        </div>
+      </div>
+      <div class="chart-wrap chart-timeline-wrap">
+        <canvas id="chart-timeline"></canvas>
+      </div>
+    </section>
+
+    <!-- Two-column: Heatmap + Distribution -->
+    <div class="split-layout">
+      <section class="section-panel">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Pattern</p>
+            <h2>Hourly Focus</h2>
+          </div>
+        </div>
+        <div class="chart-wrap chart-heatmap-wrap">
+          <canvas id="chart-heatmap"></canvas>
+        </div>
+      </section>
+
+      <section class="section-panel">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Split</p>
+            <h2>Time Distribution</h2>
+          </div>
+        </div>
+        <div class="donut-layout">
+          <div class="donut-canvas-wrap">
+            <canvas id="chart-donut"></canvas>
+          </div>
+          <div class="donut-legend" id="donut-legend"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Weekly Comparison -->
+    <section class="section-panel">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Trend</p>
+          <h2>Weekly Comparison</h2>
+        </div>
+      </div>
+      <div class="chart-wrap chart-weekly-wrap">
+        <canvas id="chart-weekly"></canvas>
+      </div>
+    </section>
+
+    <!-- Domain Activity (expandable) -->
+    <section class="section-panel">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Breakdown</p>
+          <h2>Domain Activity</h2>
+        </div>
+      </div>
+      <div id="domain-list" class="expand-list"></div>
+    </section>
+
+    <!-- Session Timeline (expandable) -->
+    <section class="section-panel">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Log</p>
+          <h2>Session Timeline</h2>
+        </div>
+      </div>
+      <div id="session-log" class="expand-list"></div>
+    </section>
+  </div>
+
+  <script src="analytics.js"></script>
+</body>
+</html>

@@ -424,9 +424,89 @@
     }
   }
 
+  // src/history.ts
+  var SAMPLES_PREFIX = "day_samples_";
+  var INDEX_KEY = "history_index";
+  function dateKeyFromDate(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+  }
+  function dateKeyFromTs(ts) {
+    return dateKeyFromDate(new Date(ts));
+  }
+  async function getSampleStorageKeys() {
+    const all = await chrome.storage.local.get(null);
+    return Object.keys(all).filter((key) => key.startsWith(SAMPLES_PREFIX));
+  }
+  async function getAllSamples() {
+    const keys = await getSampleStorageKeys();
+    if (keys.length === 0)
+      return [];
+    const result = await chrome.storage.local.get(keys);
+    const seen = /* @__PURE__ */ new Set();
+    const samples = [];
+    for (const key of keys) {
+      const items = result[key] ?? [];
+      for (const sample of items) {
+        const id = `${sample.ts}|${sample.domain}|${sample.title}|${sample.score}|${sample.state}`;
+        if (seen.has(id))
+          continue;
+        seen.add(id);
+        samples.push(sample);
+      }
+    }
+    return samples.sort((a, b) => a.ts - b.ts);
+  }
+  function buildHistoryIndex(samples) {
+    const byDate = /* @__PURE__ */ new Map();
+    for (const sample of samples) {
+      const key = dateKeyFromTs(sample.ts);
+      const scores = byDate.get(key) ?? [];
+      scores.push(sample.score);
+      byDate.set(key, scores);
+    }
+    return [...byDate.entries()].map(([date, scores]) => ({
+      date,
+      sampleCount: scores.length,
+      avgScore: Math.round(scores.reduce((sum, score) => sum + score, 0) / scores.length)
+    })).sort((a, b) => a.date.localeCompare(b.date));
+  }
+  async function saveScoreSample(sample) {
+    const today = dateKeyFromTs(sample.ts);
+    const key = SAMPLES_PREFIX + today;
+    const result = await chrome.storage.local.get(key);
+    const samples = result[key] ?? [];
+    samples.push(sample);
+    if (samples.length > 3e3)
+      samples.splice(0, samples.length - 3e3);
+    await chrome.storage.local.set({ [key]: samples });
+    const allSamples = await getAllSamples();
+    const index = buildHistoryIndex(allSamples);
+    const cutoff = /* @__PURE__ */ new Date();
+    cutoff.setDate(cutoff.getDate() - 30);
+    const cutoffStr = dateKeyFromDate(cutoff);
+    const fresh = index.filter((d) => d.date >= cutoffStr);
+    await chrome.storage.local.set({ [INDEX_KEY]: fresh });
+    const sampleKeys = await getSampleStorageKeys();
+    for (const storageKey of sampleKeys) {
+      const storedSamples = (await chrome.storage.local.get(storageKey))[storageKey];
+      if (!storedSamples?.length)
+        continue;
+      const retained = storedSamples.filter((storedSample) => dateKeyFromTs(storedSample.ts) >= cutoffStr);
+      if (retained.length === 0) {
+        await chrome.storage.local.remove(storageKey);
+      } else if (retained.length !== storedSamples.length) {
+        await chrome.storage.local.set({ [storageKey]: retained });
+      }
+    }
+  }
+
   // src/background.ts
   var currentTabId = null;
   var currentIdleState = "active";
+  var lastSampleTs = 0;
   chrome.tabs.onActivated.addListener(async ({ tabId }) => {
     try {
       const tab = await chrome.tabs.get(tabId);
@@ -531,6 +611,17 @@
       lastUpdated: Date.now()
     };
     await setPresence(presence);
+    if (Date.now() - lastSampleTs >= 25e3) {
+      lastSampleTs = Date.now();
+      saveScoreSample({
+        ts: Date.now(),
+        score: result.score,
+        state: result.state,
+        domain,
+        title
+      }).catch(() => {
+      });
+    }
     if (result.state === "Distracted" && tabId) {
       try {
         chrome.tabs.sendMessage(tabId, { type: "distraction_warning" });

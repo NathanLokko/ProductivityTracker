@@ -21,11 +21,13 @@ import {
   categorizeDomain,
 } from "./scoring";
 import { maybeClassify, classifyUrl } from "./classify";
+import { saveScoreSample } from "./history";
 
 // ── State ──────────────────────────────────────────────
 
 let currentTabId: number | null = null;
 let currentIdleState: chrome.idle.IdleState = "active";
+let lastSampleTs = 0;
 
 // ── Tab tracking ───────────────────────────────────────
 
@@ -156,6 +158,18 @@ async function updatePresence(tabId: number, url: string, title: string): Promis
   };
 
   await setPresence(presence);
+
+  // Save score snapshot for analytics (throttled to once per 25s)
+  if (Date.now() - lastSampleTs >= 25_000) {
+    lastSampleTs = Date.now();
+    saveScoreSample({
+      ts: Date.now(),
+      score: result.score,
+      state: result.state,
+      domain,
+      title,
+    }).catch(() => {});
+  }
 
   // Send distraction warning to the content script if applicable
   if (result.state === "Distracted" && tabId) {
